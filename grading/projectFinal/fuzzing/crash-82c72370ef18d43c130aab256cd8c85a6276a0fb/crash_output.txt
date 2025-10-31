@@ -1,0 +1,30 @@
+/home/ryang/cs202/cs202-24-fuzz-corpus/working/dedup-crashes/crash-82c72370ef18d43c130aab256cd8c85a6276a0fb
+=================================================================
+==3431304==ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x7fff3b7e3cf0 in thread T0
+    #0 0x5578c1e9e952 in __interceptor_free (/home/ryang/cs202/cs202-24-fuzz-corpus/working/build/cs202-24-prj-max-cedric/fuzz-target+0xfd952) (BuildId: 5c3941fb755d2116f9559c6f95f6cc8286e5d612)
+    #1 0x5578c1f07482 in do_read /home/ryang/cs202/cs202-24-fuzz-corpus/projects/cs202-24-prj-max-cedric/./done/imgfs_read.c:60:9
+    #2 0x5578c1ef8c9f in do_read_cmd /home/ryang/cs202/cs202-24-fuzz-corpus/projects/cs202-24-prj-max-cedric/./done/imgfscmd_functions.c:291:13
+    #3 0x5578c1ef3b64 in fuzz_main /home/ryang/cs202/cs202-24-fuzz-corpus/projects/cs202-24-prj-max-cedric/./done/imgfscmd.c:55:23
+    #4 0x5578c1ee1c8a in LLVMFuzzerTestOneInput /home/ryang/cs202/cs202-24-fuzz-corpus/src/fuzz-target.c:106:13
+    #5 0x5578c1e02583 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/ryang/cs202/cs202-24-fuzz-corpus/working/build/cs202-24-prj-max-cedric/fuzz-target+0x61583) (BuildId: 5c3941fb755d2116f9559c6f95f6cc8286e5d612)
+    #6 0x5578c1dec2ff in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/home/ryang/cs202/cs202-24-fuzz-corpus/working/build/cs202-24-prj-max-cedric/fuzz-target+0x4b2ff) (BuildId: 5c3941fb755d2116f9559c6f95f6cc8286e5d612)
+    #7 0x5578c1df2056 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/ryang/cs202/cs202-24-fuzz-corpus/working/build/cs202-24-prj-max-cedric/fuzz-target+0x51056) (BuildId: 5c3941fb755d2116f9559c6f95f6cc8286e5d612)
+    #8 0x5578c1e1be72 in main (/home/ryang/cs202/cs202-24-fuzz-corpus/working/build/cs202-24-prj-max-cedric/fuzz-target+0x7ae72) (BuildId: 5c3941fb755d2116f9559c6f95f6cc8286e5d612)
+    #9 0x7f92f6429d8f in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7f92f6429e3f in __libc_start_main csu/../csu/libc-start.c:392:3
+    #11 0x5578c1de6bc4 in _start (/home/ryang/cs202/cs202-24-fuzz-corpus/working/build/cs202-24-prj-max-cedric/fuzz-target+0x45bc4) (BuildId: 5c3941fb755d2116f9559c6f95f6cc8286e5d612)
+
+DEDUP_TOKEN: __interceptor_free--do_read--do_read_cmd--fuzz_main--LLVMFuzzerTestOneInput--fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long)--fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long)--fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long))--main--__libc_start_call_main--__libc_start_main--_start
+Address 0x7fff3b7e3cf0 is located in stack of thread T0 at offset 144 in frame
+    #0 0x5578c1ef839f in do_read_cmd /home/ryang/cs202/cs202-24-fuzz-corpus/projects/cs202-24-prj-max-cedric/./done/imgfscmd_functions.c:275
+
+DEDUP_TOKEN: do_read_cmd
+  This frame has 4 object(s):
+    [32, 112) 'myfile' (line 284)
+    [144, 152) 'image_buffer' (line 289) <== Memory access at offset 144 is inside this variable
+    [176, 180) 'image_size' (line 290)
+    [192, 200) 'tmp_name' (line 298)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: bad-free (/home/ryang/cs202/cs202-24-fuzz-corpus/working/build/cs202-24-prj-max-cedric/fuzz-target+0xfd952) (BuildId: 5c3941fb755d2116f9559c6f95f6cc8286e5d612) in __interceptor_free
+==3431304==ABORTING
